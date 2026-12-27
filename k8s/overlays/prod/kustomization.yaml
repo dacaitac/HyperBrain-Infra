@@ -32,4 +32,4 @@ images:
   - name: ghcr.io/dacaitac/hyperbrain-core
     # Replace with the commit SHA of the core build to deploy. The placeholder cannot be pulled
     # on purpose, so that no older core can start by accident.
-    newTag: 00e7d7e32b0e6b70a2e13117d84e22bfaebc6437
+    newTag: e8db0b438d7453b9fdfd2869d2c655cd30f7f56b

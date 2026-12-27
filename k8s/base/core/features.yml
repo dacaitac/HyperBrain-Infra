@@ -6,9 +6,9 @@ app:
     sync:
       apple-scope:
         reminder-lists: [ "Reminders" ]
-        calendars: [ ]
+        calendars: [ "HyperBrain", "DanielC" ]
         # Written to, never read: nothing done in these calendars comes back.
-        calendars-write-only: [ "HyperBrain", "Trabajo", "DanielC" ]
+        calendars-write-only: [ "Trabajo" ]
       notion-inbound:
         enabled: true
       notion-outbound:
