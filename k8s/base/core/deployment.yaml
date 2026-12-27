@@ -12,7 +12,8 @@ metadata:
   labels:
     app: hyperbrain-core
 spec:
-  replicas: 1
+  # Off until the database is loaded and verified: docs/runbook-encendido-con-features.md
+  replicas: 0
   # Recreate: never two cores at once — the Prioritizer tick and the outbox
   # worker are designed for a single instance (MVP single-user).
   strategy:
@@ -28,7 +29,12 @@ spec:
       containers:
         - name: core
           # Tag pinned per-deploy in k8s/overlays/prod (images: newTag → SHA by CD)
-          image: ghcr.io/dacaitac/hyperbrain-core:latest
+          image: ghcr.io/dacaitac/hyperbrain-core:0381da2aefd6b7228074e65e8836ccc1f3ec85e5
+          volumeMounts:
+            # Read by the core as /config/features.yml, over the file packaged in the image
+            - name: features
+              mountPath: /config
+              readOnly: true
           ports:
             - name: http
               containerPort: 8080
@@ -61,42 +67,12 @@ spec:
             # Real AWS SQS in the cluster (LocalStack is dev-only, ADR-001)
             - name: AWS_SQS_ENDPOINT_OVERRIDE
               value: https://sqs.us-east-1.amazonaws.com
-            - name: SYNC_RESULTS_CONSUMER_ENABLED
-              value: "true"
-            - name: USER_COMMANDS_CONSUMER_ENABLED
-              value: "true"
-            # Paused for the ADR-040 window-model migration (core#66). The morning dispatch
-            # was materializing one block per task into the frozen core_time_block table and
-            # delivering them to Apple. Once the Planner writes TIME_BLOCK executables, an
-            # enabled dispatch would push machine-generated blocks straight into the user's
-            # real block model and mirror them to Notion mid-migration. Re-enable when the
-            # window model lands complete.
-            - name: APP_PLANNER_DELIVERY_SCHEDULING_ENABLED
-              value: "false"
-            # ADR-040 D4: close what the trigger hour left behind and hand back what went
-            # undone, so the day is planned over a clean bag. Runs on every replan (before
-            # generation) and once at day close. Turning it on is a data-moving decision —
-            # its first pass closes stale blocks, re-dates overdue tasks to the current day
-            # and fails overdue habits, which clones their next occurrence and shows in the
-            # streaks. Enabled by Daniel on 2026-08-07.
-            - name: APP_CORE_OVERDUE_SWEEP_ENABLED
-              value: "true"
-            # H0 adherence roll-up @Scheduled 03:30 America/Bogota over the prior day
-            - name: APP_TELEMETRY_ROLLUP_SCHEDULING_ENABLED
-              value: "true"
-            # HU-01c H3: LLM propose-then-validate tier, live. All three settings are
-            # required together — the flag alone activates the tier, SPRING_AI_MODEL_CHAT
-            # activates the provider ChatModel (default "none"), and the API key arrives
-            # via the hyperbrain-secrets envFrom. If the provider is absent/misconfigured
-            # the tier degrades to the humanized floor (no crash — see 4f6fbdb).
-            - name: APP_COGNITIVE_LLM_PROPOSE_ENABLED
-              value: "true"
+            # What the core does is decided only in core/features.yml (ConfigMap below); the core
+            # refuses to start if a feature is set through the environment.
+            # The LLM provider stays wired: it is only used while cognitive.llm-proposal or
+            # cognitive.coach-voice is on.
             - name: SPRING_AI_MODEL_CHAT
               value: anthropic
-            # Enabled: greenfield DB creates new Notion pages for items without external_id;
-            # items migrated from compose with stale external_ids will emit 404s (logged, non-fatal).
-            - name: NOTION_SYNC_ENABLED
-              value: "true"
             - name: NOTION_TASKS_DATA_SOURCE_ID
               value: 1bf8bc9c5d918171b7ea000b7e326082
             - name: NOTION_CYCLES_DATA_SOURCE_ID
@@ -105,21 +81,6 @@ spec:
               value: 1bf8bc9c5d91812b8c97e5e6450858aa
             - name: NOTION_CYCLES_DATABASE_ID
               value: 1bf8bc9c5d9181d882cfe1f4aa38f295
-            # Time Blocks mirror (ADR-038, #24): agenda blocks projected to the
-            # Notion "Time Blocks" DB (created 2026-08-05).
-            - name: NOTION_TIMEBLOCKS_DATA_SOURCE_ID
-              value: af6834d4-9fe2-42d5-a04d-cf4b5f146b5c
-            - name: NOTION_TIMEBLOCKS_DATABASE_ID
-              value: 0b48d06e-6773-44c0-a615-a6502bddea54
-            # Kill-switch flipped ON 2026-08-05: inbound ITs green (committee
-            # condition met) and core deploy e1d1951 live with the env wired.
-            # Pure-outbound E2E was not runnable (prod only had FOCUS blocks,
-            # excluded from the mirror); the hub verifies the full chain
-            # bidirectionally via inbound (USER block created from Notion).
-            - name: NOTION_TIMEBLOCKS_INBOUND_ENABLED
-              value: "true"
-            - name: NOTION_TIMEBLOCKS_RETENTION_DAYS
-              value: "30"
             - name: SERVER_PORT
               value: "8080"
             # Size the heap from the container limit (768Mi * 0.75)
@@ -151,3 +112,7 @@ spec:
             periodSeconds: 30
             timeoutSeconds: 10
             failureThreshold: 5
+      volumes:
+        - name: features
+          configMap:
+            name: hyperbrain-core-features

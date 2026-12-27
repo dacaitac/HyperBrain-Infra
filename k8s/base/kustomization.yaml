@@ -28,6 +28,11 @@ resources:
   - descheduler/cronjob.yaml
 
 configMapGenerator:
+  # Feature switches of the core. The content hash in the name restarts the pod on every change.
+  - name: hyperbrain-core-features
+    namespace: hyperbrain
+    files:
+      - core/features.yml
   # Runner script for the db-migrate Job
   - name: db-migrate-runner
     namespace: hyperbrain

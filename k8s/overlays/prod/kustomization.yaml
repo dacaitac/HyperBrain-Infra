@@ -30,4 +30,6 @@ patches:
 # of each deploy; rollback = re-apply with the previous value (D6).
 images:
   - name: ghcr.io/dacaitac/hyperbrain-core
-    newTag: latest
+    # Replace with the commit SHA of the core build to deploy. The placeholder cannot be pulled
+    # on purpose, so that no older core can start by accident.
+    newTag: 0381da2aefd6b7228074e65e8836ccc1f3ec85e5

@@ -150,30 +150,15 @@ services:
       SQS_QUEUE_APPLE_COMMANDS_RESULTS: ${SQS_QUEUE_APPLE_COMMANDS_RESULTS:-apple-commands-results.fifo}
       # User commands iOS -> core (HU-01b #66): replan trigger + Sleep Score input.
       SQS_QUEUE_USER_COMMANDS: ${SQS_QUEUE_USER_COMMANDS:-user-commands.fifo}
-      # Disable while apple-commands-results.fifo is not provisioned in the target account.
-      SYNC_RESULTS_CONSUMER_ENABLED: ${SYNC_RESULTS_CONSUMER_ENABLED:-true}
-      # HU-01b morning agenda dispatch (deploy-safe default OFF; enable once the SentinelAPI
-      # write-back + "HyperBrain" calendar are live on the Mac Mini).
-      APP_PLANNER_DELIVERY_SCHEDULING_ENABLED: ${APP_PLANNER_DELIVERY_SCHEDULING_ENABLED:-false}
-      # HU-01b user-commands consumer (default OFF until user-commands.fifo + DLQ exist in AWS).
-      USER_COMMANDS_CONSUMER_ENABLED: ${USER_COMMANDS_CONSUMER_ENABLED:-false}
-      # Notion sync (HU-10 outbound + HU-14 inbound). Off unless NOTION_TOKEN is provisioned
-      # in .env (CA-12/CA-16); data source ids default to the Tasks/Cycles collections
-      # verified in issue #15. The database ids (HU-14) let the consumer match webhook
-      # parents that arrive as database_id instead of data_source_id.
-      NOTION_SYNC_ENABLED: ${NOTION_SYNC_ENABLED:-false}
+      # What the core does is decided in its features.yml, not here: it refuses to start if a feature
+      # is set through the environment.
+      # Notion connection. The database ids (HU-14) let the consumer match webhook parents that
+      # arrive as database_id instead of data_source_id.
       NOTION_TOKEN: ${NOTION_TOKEN:-}
       NOTION_TASKS_DATA_SOURCE_ID: ${NOTION_TASKS_DATA_SOURCE_ID:-1bf8bc9c5d918171b7ea000b7e326082}
       NOTION_CYCLES_DATA_SOURCE_ID: ${NOTION_CYCLES_DATA_SOURCE_ID:-1bf8bc9c5d9181e78737000b45812f45}
       NOTION_TASKS_DATABASE_ID: ${NOTION_TASKS_DATABASE_ID:-1bf8bc9c5d91812b8c97e5e6450858aa}
       NOTION_CYCLES_DATABASE_ID: ${NOTION_CYCLES_DATABASE_ID:-1bf8bc9c5d9181d882cfe1f4aa38f295}
-      # Time Blocks mirror (ADR-038, #24). Inbound kill-switch ON since 2026-08-05
-      # (inbound ITs green + core deploy e1d1951); inert in dev unless
-      # NOTION_SYNC_ENABLED/NOTION_TOKEN are provisioned.
-      NOTION_TIMEBLOCKS_DATA_SOURCE_ID: ${NOTION_TIMEBLOCKS_DATA_SOURCE_ID:-af6834d4-9fe2-42d5-a04d-cf4b5f146b5c}
-      NOTION_TIMEBLOCKS_DATABASE_ID: ${NOTION_TIMEBLOCKS_DATABASE_ID:-0b48d06e-6773-44c0-a615-a6502bddea54}
-      NOTION_TIMEBLOCKS_INBOUND_ENABLED: ${NOTION_TIMEBLOCKS_INBOUND_ENABLED:-true}
-      NOTION_TIMEBLOCKS_RETENTION_DAYS: ${NOTION_TIMEBLOCKS_RETENTION_DAYS:-30}
       SERVER_PORT: 8080
     ports:
       - "${BIND_ADDRESS:-127.0.0.1}:8080:8080"

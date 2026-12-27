@@ -1,0 +1,89 @@
+# Production switches of hyperbrain-core. Edit a value, apply the overlay and the pod restarts.
+# Only what is listed here overrides the features.yml packaged in the image; settings of each
+# feature (schedules, thresholds, ...) can be added under its node with the same structure.
+app:
+  features:
+    sync:
+      apple-scope:
+        reminder-lists: [ "Reminders" ]
+        calendars: [ ]
+      notion-inbound:
+        enabled: true
+      notion-outbound:
+        enabled: false
+      apple-inbound:
+        enabled: false
+      apple-outbound:
+        enabled: false
+      outbox-relay:
+        enabled: true
+      notion-recreate-missing:
+        enabled: false
+      apple-create-unlinked:
+        enabled: false
+      notion-backfill-endpoint:
+        enabled: false
+      notion-fingerprint-tool:
+        enabled: true
+      apple-link-tool:
+        enabled: true
+
+    rules:
+      end-time-invariant:
+        enabled: false
+      completion-reactivation:
+        enabled: false
+      completion-outcome:
+        enabled: false
+      progress-recalculation:
+        enabled: false
+      recurrence-clone:
+        enabled: false
+      containment:
+        enabled: false
+      block-closure-release:
+        enabled: false
+      time-block-expiry:
+        enabled: false
+      overdue-sweep:
+        enabled: false
+
+    prioritizer:
+      on-ingestion:
+        enabled: false
+      hourly-tick:
+        enabled: false
+
+    planner:
+      replan:
+        enabled: false
+      morning-dispatch:
+        enabled: false
+      async-materialization:
+        enabled: false
+      empty-agenda-notice:
+        enabled: false
+      adherence-rollup:
+        enabled: false
+
+    telemetry:
+      ingestion:
+        enabled: false
+      device-sleep:
+        enabled: false
+      manual-sleep-score:
+        enabled: false
+      nap-recording:
+        enabled: false
+      retention:
+        enabled: false
+
+    cognitive:
+      llm-proposal:
+        enabled: false
+      coach-voice:
+        enabled: false
+
+    maintenance:
+      outbox-purge:
+        enabled: false
