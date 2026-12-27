@@ -13,7 +13,7 @@ metadata:
     app: hyperbrain-core
 spec:
   # Off until the database is loaded and verified: docs/runbook-encendido-con-features.md
-  replicas: 0
+  replicas: 1
   # Recreate: never two cores at once — the Prioritizer tick and the outbox
   # worker are designed for a single instance (MVP single-user).
   strategy:

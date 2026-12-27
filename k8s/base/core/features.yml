@@ -10,11 +10,11 @@ app:
       notion-inbound:
         enabled: true
       notion-outbound:
-        enabled: false
+        enabled: true
       apple-inbound:
-        enabled: false
+        enabled: true
       apple-outbound:
-        enabled: false
+        enabled: true
       outbox-relay:
         enabled: true
       notion-recreate-missing:
@@ -24,9 +24,9 @@ app:
       notion-backfill-endpoint:
         enabled: false
       notion-fingerprint-tool:
-        enabled: true
+        enabled: false
       apple-link-tool:
-        enabled: true
+        enabled: false
 
     rules:
       end-time-invariant:
