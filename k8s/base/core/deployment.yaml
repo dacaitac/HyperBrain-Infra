@@ -29,7 +29,7 @@ spec:
       containers:
         - name: core
           # Tag pinned per-deploy in k8s/overlays/prod (images: newTag → SHA by CD)
-          image: ghcr.io/dacaitac/hyperbrain-core:0381da2aefd6b7228074e65e8836ccc1f3ec85e5
+          image: ghcr.io/dacaitac/hyperbrain-core:00e7d7e32b0e6b70a2e13117d84e22bfaebc6437
           volumeMounts:
             # Read by the core as /config/features.yml, over the file packaged in the image
             - name: features
