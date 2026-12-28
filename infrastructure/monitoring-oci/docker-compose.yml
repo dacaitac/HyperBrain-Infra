@@ -41,9 +41,14 @@ services:
       - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD must be set in .env}
       # Secret push topic used by the alerting contact points (ntfy.sh).
       - NTFY_TOPIC=${NTFY_TOPIC:?NTFY_TOPIC must be set in .env}
+      # Base of every link inside dashboards and alert notifications.
+      - GF_SERVER_ROOT_URL=http://100.110.72.116:3000/
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      # Tailscale IP of hyperbrain-oci: Grafana is reachable only through the VPN.
+      # Needs net.ipv4.ip_nonlocal_bind=1 on the host so the container can start
+      # before tailscaled has brought the address up.
+      - "100.110.72.116:3000:3000"
 
   node-exporter:
     image: prom/node-exporter:v1.9.1

@@ -32,3 +32,13 @@ On the phone: install the ntfy app and subscribe to the topic.
 `docker compose stop` in `/opt/hyperbrain/monitoring`,
 `systemctl disable --now hyperbrain-heartbeat.timer`, and `terraform destroy` in
 `terraform/monitoring` (it only holds the watcher).
+
+## Opening Grafana
+
+Alert links point to `http://100.110.72.116:3000/`, the Tailscale address of
+`hyperbrain-oci`: connect the VPN first. Log in as `admin` with
+`GRAFANA_ADMIN_PASSWORD` from `/opt/hyperbrain/monitoring/.env`.
+
+The host needs `net.ipv4.ip_nonlocal_bind=1`
+(`/etc/sysctl.d/90-hyperbrain-nonlocal-bind.conf`), otherwise Grafana cannot
+start on boot before Tailscale is up.
