@@ -332,3 +332,7 @@ groups:
       severity: critical
       component: backup
     isPaused: false
+# Grafana keeps provisioned rules in its database after their file is gone.
+deleteRules:
+- orgId: 1
+  uid: hb-backup-stale-001
