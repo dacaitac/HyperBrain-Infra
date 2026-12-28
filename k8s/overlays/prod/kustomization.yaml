@@ -20,6 +20,7 @@ patches:
   - path: patches/tailnet-gotrue.yaml
   - path: patches/tailnet-postgrest.yaml
   - path: patches/tailnet-ksm.yaml
+  - path: patches/postgrest-keep-spread.yaml
   - path: patches/cnpg-tailnet-services.yaml
     target:
       group: postgresql.cnpg.io

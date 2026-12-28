@@ -1,0 +1,12 @@
+# PostgREST runs one replica outside the best rung on purpose. Out of the descheduler's scope,
+# or it would evict that replica on every run.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgrest
+  namespace: hyperbrain
+spec:
+  template:
+    metadata:
+      labels:
+        hyperbrain.dev/reschedulable: "false"
