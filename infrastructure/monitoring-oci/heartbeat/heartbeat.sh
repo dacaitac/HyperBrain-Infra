@@ -6,7 +6,7 @@ set -eu
 : "${AWS_ACCESS_KEY_ID:?}" "${AWS_SECRET_ACCESS_KEY:?}" "${AWS_REGION:=us-east-1}"
 
 value=0
-if curl -sf -m 10 http://127.0.0.1:3000/api/health >/dev/null &&
+if curl -sf -m 10 http://100.110.72.116:3000/api/health >/dev/null &&
    curl -sf -m 10 http://127.0.0.1:9090/-/healthy >/dev/null; then
   value=1
 fi

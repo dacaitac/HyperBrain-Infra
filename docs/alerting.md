@@ -17,6 +17,8 @@ Not covered: certificate expiry (CNPG renews its own), Tailscale keys (expiry di
 
 1. `terraform/monitoring`: fill `terraform.tfvars` (`alert_email`, `ntfy_topic`), `terraform apply`,
    then click the confirmation link AWS sends to that address.
+   The provider does not read an `aws login` profile directly; export the session first:
+   `eval "$(aws configure export-credentials --profile hb-admin --format env)"`.
 2. Monitoring host: copy `infrastructure/monitoring-oci/` to `/opt/hyperbrain/monitoring` (the host
    copy is not a git checkout; keep its `.env` and `prometheus/k8s-scraper.token`), add `NTFY_TOPIC`
    to `.env`, then `docker compose up -d`.
