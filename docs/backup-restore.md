@@ -188,33 +188,10 @@ tightened.
 
 ## Alerting
 
-`infrastructure/monitoring-oci/grafana/provisioning/alerting/`:
-
-- `backup-stale.yml` — legacy NAS-chain alert (`hyperbrain_backup_last_success_timestamp` via
-  node_exporter textfile collector). Stays defined for history; the timer it watches is being
-  retired (see `docs/runbook-daniel-ubuntu-join.md` §3) so this rule is expected to go permanently
-  stale — do not chase it once the timer is disabled.
-- `cluster-alerts.yml` → `hb-interim-backup-stale-001` — the live one: fires if
-  `kube_cronjob_status_last_successful_time{cronjob="pg-dump-offsite"}` is more than 26h old (via
-  kube-state-metrics, zero extra plumbing needed inside the CronJob).
-- `contactpoints.yml` — contact point + notification policy for the "HyperBrain" folder. **Both
-  alert rules above existed with no contact point wired for weeks; that's why 3 failed runs never
-  notified anyone (Infra#28).** This file is a placeholder (webhook/email channel not yet chosen) —
-  finishing it, choosing the real channel (iPhone push via Grafana + Prometheus), deploying it, and
-  firing a real test alert is tracked as its own issue, **Infra#30** (this sprint), not blocking
-  Infra#28's closure. Deploy once filled in:
-  ```bash
-  scp infrastructure/monitoring-oci/grafana/provisioning/alerting/*.yml \
-      ubuntu@100.110.72.116:/opt/hyperbrain/monitoring/grafana/provisioning/alerting/
-  ssh ubuntu@100.110.72.116 'cd /opt/hyperbrain/monitoring && docker compose restart grafana'
-  ```
-  `/opt/hyperbrain/monitoring` on the OCI host is a manual copy, not git-checked-out — provisioning
-  changes must be scp'd (or rsynced) after every edit here.
-
-If an alert fires: `kubectl get jobs -n hyperbrain -l app=pg-dump-offsite` / `kubectl logs -n
-hyperbrain -l app=pg-dump-offsite`.
-
----
+Backup alerts are part of the platform alerting, described in [alerting.md](alerting.md):
+`hb-interim-backup-stale-001` fires when `pg-dump-offsite` has not succeeded in 26 hours. If it
+fires: `kubectl get jobs -n hyperbrain -l app=pg-dump-offsite` and
+`kubectl logs -n hyperbrain -l app=pg-dump-offsite`.
 
 ## Legacy: NAS-local restore (historical — being retired, see above)
 

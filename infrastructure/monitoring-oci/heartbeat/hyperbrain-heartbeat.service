@@ -1,0 +1,8 @@
+[Unit]
+Description=HyperBrain heartbeat to CloudWatch
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/hyperbrain/heartbeat.env
+ExecStart=/opt/hyperbrain/monitoring/heartbeat/heartbeat.sh

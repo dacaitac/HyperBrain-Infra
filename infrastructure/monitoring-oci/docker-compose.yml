@@ -39,6 +39,8 @@ services:
     environment:
       - GF_SECURITY_ADMIN_USER=admin
       - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD must be set in .env}
+      # Secret push topic used by the alerting contact points (ntfy.sh).
+      - NTFY_TOPIC=${NTFY_TOPIC:?NTFY_TOPIC must be set in .env}
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -53,6 +55,7 @@ services:
     command:
       - '--path.procfs=/host/proc'
       - '--path.sysfs=/host/sys'
+      - '--path.rootfs=/rootfs'
       - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)'
       - '--collector.processes'
     restart: unless-stopped

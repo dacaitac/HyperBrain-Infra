@@ -19,7 +19,7 @@ scrape_configs:
       - targets: ['100.74.180.105:9100']  # pending: mac-metrics LaunchAgent (HU-13 #18)
         labels:
           instance: mac-mini
-      - targets: ['100.81.242.46:9100']
+      - targets: ['100.117.93.10:9100']
         labels:
           instance: mac-mini-vm
 
@@ -29,12 +29,10 @@ scrape_configs:
   # (dns: 100.100.100.100 in the compose service).
 
   # ── kube-state-metrics — cluster object state (nodes, deployments, cronjobs) ─
-  # NodePort 32080 (k8s/base/monitoring/nodeport-metrics.yaml) binds on all nodes;
-  # daniel-ubuntu used here but any tailnet node IP works. Switch to hyperbrain-ksm:8080
-  # (MagicDNS) once the Tailscale Kubernetes Operator is installed.
+  # Scraped through the Tailscale operator proxy (runs on OCI).
   - job_name: kube-state-metrics
     static_configs:
-      - targets: ['100.83.47.113:32080']
+      - targets: ['hyperbrain-ksm:8080']
         labels:
           cluster: hyperbrain
 
@@ -57,7 +55,7 @@ scrape_configs:
       - targets: ['100.83.47.113:10250']
         labels:
           instance: daniel-ubuntu
-      - targets: ['100.81.242.46:10250']
+      - targets: ['100.117.93.10:10250']
         labels:
           instance: mac-mini-vm
 
@@ -75,21 +73,18 @@ scrape_configs:
       - targets: ['100.83.47.113:10250']
         labels:
           instance: daniel-ubuntu
-      - targets: ['100.81.242.46:10250']
+      - targets: ['100.117.93.10:10250']
         labels:
           instance: mac-mini-vm
 
-  # ── CloudNativePG — exporter :9187 via NodePort services ───────────────────
-  # NodePorts 32187 (primary) and 32188 (replica) follow CNPG instanceRole label
-  # so they always route to the correct pod, even after switchover.
-  # Switch to hyperbrain-db:9187 / hyperbrain-db-ro:9187 (MagicDNS) once
-  # the Tailscale Kubernetes Operator is installed.
+  # ── CloudNativePG — exporter :9187 via tailnet services ───────────────────
+  # Tailnet Services that follow the CNPG instanceRole label, also after a switchover.
   - job_name: cnpg
     static_configs:
-      - targets: ['100.83.47.113:32187']
+      - targets: ['hyperbrain-db:9187']
         labels:
           role: primary
-      - targets: ['100.83.47.113:32188']
+      - targets: ['hyperbrain-db-ro:9187']
         labels:
           role: replica
 
