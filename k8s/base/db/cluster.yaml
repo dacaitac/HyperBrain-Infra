@@ -2,13 +2,10 @@
 # automatic failover. Greenfield bootstrap: initdb + db-migrate Job (17
 # migrations); no data to restore.
 #
-# NODE AFFINITY IS DELIBERATELY INVERTED vs the D4 ladder
-# (ladder: daniel-ubuntu=100 > mac-mini=60 > oci=30):
-#   daniel-ubuntu=100, oci=60, mac-mini=10
-# With required anti-affinity between the 2 instances, the pair lands on the
-# two best-scored *distinct* nodes — this ordering keeps the standby OFF-SITE
-# in OCI (surviving a LAN-wide outage, the exact incident that motivated the
-# ADR) instead of co-located with the primary's LAN peer (mac-mini).
+# NODE AFFINITY: oci=100, mac-mini=60, daniel-ubuntu=10. The primary lives in OCI, next to the
+# control plane and the application, and the standby at home, so powering a home machine off
+# never needs a failover. daniel-ubuntu is the last choice because it is the one switched off
+# most often.
 # The descheduler never touches these pods (no `reschedulable` label +
 # evictLocalStoragePods=false + operator-managed PDB — the triple barrier).
 # Primary switchback to the best rung is a manual `kubectl cnpg promote` (D4).
@@ -61,17 +58,16 @@ spec:
             matchExpressions:
               - key: hyperbrain.dev/ladder-tier
                 operator: In
-                values: ["daniel-ubuntu"]
-        # oci above mac-mini ON PURPOSE (see header): standby must be off-site
+                values: ["oci"]
         - weight: 60
           preference:
             matchExpressions:
               - key: hyperbrain.dev/ladder-tier
                 operator: In
-                values: ["oci"]
+                values: ["mac-mini"]
         - weight: 10
           preference:
             matchExpressions:
               - key: hyperbrain.dev/ladder-tier
                 operator: In
-                values: ["mac-mini"]
+                values: ["daniel-ubuntu"]

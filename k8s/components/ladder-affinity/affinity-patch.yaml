@@ -2,8 +2,9 @@
 # the component's `target: kind: Deployment` selects the real objects).
 #
 # (a) reschedulable=true opts the pod into the descheduler's switchback scope
-# (b) ladder weights: daniel-ubuntu=100 > mac-mini=60 > oci=30 (D4) — failover
-#     "down the ladder" is pure scheduling, no runbook
+# (b) ladder weights: oci=100 > mac-mini=60 > daniel-ubuntu=30. OCI is the home of the
+#     application (next to the database primary) so that powering a home machine off costs
+#     nothing; failover to another node is still pure scheduling, no runbook
 # (c) aggressive NoExecute tolerations (60s, default is 300s): a dead node
 #     drains its pods to the next rung within a minute
 apiVersion: apps/v1
@@ -24,7 +25,7 @@ spec:
                 matchExpressions:
                   - key: hyperbrain.dev/ladder-tier
                     operator: In
-                    values: ["daniel-ubuntu"]
+                    values: ["oci"]
             - weight: 60
               preference:
                 matchExpressions:
@@ -36,7 +37,7 @@ spec:
                 matchExpressions:
                   - key: hyperbrain.dev/ladder-tier
                     operator: In
-                    values: ["oci"]
+                    values: ["daniel-ubuntu"]
       tolerations:
         - key: node.kubernetes.io/not-ready
           operator: Exists

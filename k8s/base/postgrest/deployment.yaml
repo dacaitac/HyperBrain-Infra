@@ -10,7 +10,7 @@ metadata:
   labels:
     app: postgrest
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: postgrest
@@ -19,6 +19,14 @@ spec:
       labels:
         app: postgrest
     spec:
+      # Two replicas on different nodes keep the read models up when one node is off.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: postgrest
       containers:
         - name: postgrest
           image: postgrest/postgrest:v12.2.3
@@ -63,9 +71,11 @@ spec:
               path: /
               port: http
             periodSeconds: 10
+            timeoutSeconds: 5
           livenessProbe:
             httpGet:
               path: /
               port: http
             periodSeconds: 30
+            timeoutSeconds: 5
             failureThreshold: 5

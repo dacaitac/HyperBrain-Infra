@@ -30,6 +30,7 @@ spec:
         - name: core
           # Tag pinned per-deploy in k8s/overlays/prod (images: newTag → SHA by CD)
           image: ghcr.io/dacaitac/hyperbrain-core:e8db0b438d7453b9fdfd2869d2c655cd30f7f56b
+          imagePullPolicy: IfNotPresent
           volumeMounts:
             # Read by the core as /config/features.yml, over the file packaged in the image
             - name: features

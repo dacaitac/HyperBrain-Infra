@@ -19,6 +19,8 @@ spec:
           serviceTemplate:
             metadata:
               name: hyperbrain-db-rw-tailnet
+              labels:
+                tailscale.com/proxy-class: oci
               annotations:
                 tailscale.com/expose: "true"
                 tailscale.com/hostname: hyperbrain-db
@@ -34,6 +36,8 @@ spec:
           serviceTemplate:
             metadata:
               name: hyperbrain-db-ro-tailnet
+              labels:
+                tailscale.com/proxy-class: oci
               annotations:
                 tailscale.com/expose: "true"
                 tailscale.com/hostname: hyperbrain-db-ro

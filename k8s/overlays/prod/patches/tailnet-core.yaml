@@ -6,6 +6,8 @@ kind: Service
 metadata:
   name: hyperbrain-core
   namespace: hyperbrain
+  labels:
+    tailscale.com/proxy-class: oci
   annotations:
     tailscale.com/expose: "true"
     tailscale.com/hostname: hyperbrain-core

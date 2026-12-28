@@ -1,0 +1,11 @@
+# Tailnet proxies are single-replica StatefulSets that Kubernetes does not recreate elsewhere when
+# their node dies, so they run next to the control plane and the database primary.
+apiVersion: tailscale.com/v1alpha1
+kind: ProxyClass
+metadata:
+  name: oci
+spec:
+  statefulSet:
+    pod:
+      nodeSelector:
+        hyperbrain.dev/ladder-tier: oci

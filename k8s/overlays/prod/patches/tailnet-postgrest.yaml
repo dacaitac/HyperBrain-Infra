@@ -5,6 +5,8 @@ kind: Service
 metadata:
   name: postgrest
   namespace: hyperbrain
+  labels:
+    tailscale.com/proxy-class: oci
   annotations:
     tailscale.com/expose: "true"
     tailscale.com/hostname: hyperbrain-postgrest
