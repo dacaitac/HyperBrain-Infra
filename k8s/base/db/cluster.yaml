@@ -43,6 +43,12 @@ spec:
 
   primaryUpdateStrategy: unsupervised
 
+  postgresql:
+    parameters:
+      # A standby that stays off must not fill the primary's disk: past this
+      # limit its slot is invalidated and the instance has to be re-cloned.
+      max_slot_wal_keep_size: "2GB"
+
   affinity:
     # Never two PG instances on the same node
     enablePodAntiAffinity: true
