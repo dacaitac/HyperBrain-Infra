@@ -32,3 +32,4 @@ configMapGenerator:
       - 20260806120000_adr039_executable_absorbs_timeblock.sql
       - 20260807120000_adr040_block_template_slot.sql
       - 20261213120000_notion_plan2027_schema_alignment.sql
+      - 20261229120000_work_executable_type.sql
