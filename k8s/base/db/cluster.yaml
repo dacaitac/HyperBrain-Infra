@@ -3,7 +3,7 @@
 # migrations); no data to restore.
 #
 # NODE AFFINITY: oci=100, mac-mini=60, daniel-ubuntu=10. The primary lives in OCI, next to the
-# control plane and the application, and the standby at home, so powering a home machine off
+# control plane (the application runs at home first, ADR-043), and the standby at home, so powering a home machine off
 # never needs a failover. daniel-ubuntu is the last choice because it is the one switched off
 # most often.
 # The descheduler never touches these pods (no `reschedulable` label +
