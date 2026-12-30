@@ -6,7 +6,7 @@ metadata:
   name: kube-state-metrics
   namespace: hyperbrain
   labels:
-    tailscale.com/proxy-class: oci
+    tailscale.com/proxy-class: oci-mtu
   annotations:
     tailscale.com/expose: "true"
     tailscale.com/hostname: hyperbrain-ksm
