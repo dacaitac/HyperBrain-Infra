@@ -1,0 +1,15 @@
+# Same placement as `oci`, with a smaller tunnel MTU: full-size packets do not fit the pod network
+# (1230 bytes), so large reads through the proxy stalled. TS_DEBUG_MTU is a Tailscale debug knob.
+apiVersion: tailscale.com/v1alpha1
+kind: ProxyClass
+metadata:
+  name: oci-mtu
+spec:
+  statefulSet:
+    pod:
+      nodeSelector:
+        hyperbrain.dev/ladder-tier: oci
+      tailscaleContainer:
+        env:
+          - name: TS_DEBUG_MTU
+            value: "1150"

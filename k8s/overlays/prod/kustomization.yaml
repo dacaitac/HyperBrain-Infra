@@ -8,6 +8,7 @@ kind: Kustomization
 resources:
   - ../../base
   - proxyclass-oci.yaml
+  - proxyclass-oci-mtu.yaml
 
 components:
   - ../../components/ladder-affinity
