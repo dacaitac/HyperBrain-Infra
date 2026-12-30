@@ -19,6 +19,9 @@ app:
         enabled: true
       outbox-relay:
         enabled: true
+      # Two-way sync of the finance tables with their Notion databases.
+      finance-notion:
+        enabled: true
       notion-recreate-missing:
         enabled: false
       apple-create-unlinked:
